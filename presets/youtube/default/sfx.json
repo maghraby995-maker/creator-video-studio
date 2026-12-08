@@ -1,0 +1,72 @@
+{
+  "level_db": -10,
+  "lead_s": 0.05,
+  "out_lead_s": 0.28,
+  "map": {
+    "blue-card": {
+      "in": "whoosh-in.wav",
+      "out": "whoosh-out.wav"
+    },
+    "title": {
+      "in": "hit-soft.wav"
+    },
+    "list": {
+      "item": "pop.wav"
+    },
+    "number": {
+      "in": "tick-rise.wav"
+    },
+    "callout": {
+      "in": "swipe.wav"
+    },
+    "captions": {},
+    "kinetic-title": {
+      "in": "pop.wav"
+    },
+    "side-note": {
+      "in": "swipe.wav"
+    },
+    "checklist": {
+      "in": "whoosh-in.wav",
+      "item": "pop.wav"
+    },
+    "sticker": {
+      "in": "pop.wav",
+      "out": "whoosh-out.wav"
+    },
+    "chapter": {
+      "in": "hit-soft.wav"
+    },
+    "glass-card": {
+      "in": "swipe.wav"
+    },
+    "cascade": {
+      "in": "whoosh-in.wav",
+      "item": "pop.wav"
+    },
+    "scene": {
+      "in": "whoosh-in.wav",
+      "out": "whoosh-out.wav",
+      "item": "pop.wav"
+    },
+    "subscribe": {
+      "in": "whoosh-in.wav",
+      "click": "switch.wav",
+      "out": "whoosh-out.wav"
+    },
+    "flow": {
+      "in": "whoosh-in.wav",
+      "item": "pop.wav"
+    },
+    "versus": {
+      "in": "whoosh-in.wav",
+      "item": "pop.wav"
+    },
+    "stat": {
+      "in": "tick-rise.wav"
+    }
+  },
+  "fallback": {
+    "in": "whoosh-in.wav"
+  }
+}

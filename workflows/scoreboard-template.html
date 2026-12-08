@@ -1,0 +1,153 @@
+<title>لوحة أرقام الخميس</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one scroll, summary first (platform cards + two bar comparisons), then top posts, problems -> fixes, Friday decisions, history. RTL. */
+:root {
+  --bg: #f6f6f3;
+  --panel: #ffffff;
+  --fg: #1d2420;
+  --muted: #66706a;
+  --line: #dfe2dc;
+  --accent: #1f6f5c;
+  --fb: #2f6fd1;
+  --ig: #c2417a;
+  --tt: #1d2420;
+  --yt: #c8372d;
+  --good: #1F6749;
+  --bad: #b5382c;
+  --warn: #9a6a10;
+  --bar-bg: #e8ebe5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131815; --panel: #1b221e; --fg: #e8ece8; --muted: #9aa59f; --line: #2c3530;
+    --accent: #4AB19C; --fb: #6aa0f0; --ig: #e57aa9; --tt: #e8ece8; --yt: #ef7a70;
+    --good: #4AC191; --bad: #f08a80; --warn: #e0b060; --bar-bg: #26302b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131815; --panel: #1b221e; --fg: #e8ece8; --muted: #9aa59f; --line: #2c3530;
+  --accent: #4AB19C; --fb: #6aa0f0; --ig: #e57aa9; --tt: #e8ece8; --yt: #ef7a70;
+  --good: #4AC191; --bad: #f08a80; --warn: #e0b060; --bar-bg: #26302b; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+h1 { font-size: 26px; margin: 0; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 12px; font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.summary { margin: 12px 0 0; font-size: 16px; max-width: 70ch; text-wrap: pretty; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.card .pname { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.big { font-size: 30px; font-weight: 600; line-height: 1.15; margin-top: 10px; }
+.lbl { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; font-size: 13px; }
+.chg { font-size: 12px; font-weight: 600; }
+.chg.up { color: var(--good); } .chg.down { color: var(--bad); }
+.note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.asof { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.bars .card { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 78px 1fr 64px; align-items: center; gap: 10px; font-size: 13px; }
+.bar-track { background: var(--bar-bg); border-radius: 4px; height: 14px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-val { text-align: left; font-weight: 600; }
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: right; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: .02em; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.v { font-weight: 600; white-space: nowrap; }
+.detail { color: var(--muted); font-size: 12.5px; }
+.pill { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.fix { color: var(--accent); font-weight: 500; }
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.list li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; display: flex; gap: 10px; align-items: flex-start; }
+.box { width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 4px; flex: none; margin-top: 4px; }
+.gaps { font-size: 13px; color: var(--warn); display: flex; flex-direction: column; gap: 4px; }
+.foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 520px) { h1 { font-size: 22px; } .big { font-size: 26px; } .bar-row { grid-template-columns: 64px 1fr 56px; } }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar" id="app"></div>
+
+<script>
+const DATA = /*DATA*/;
+const COLORS = { facebook: 'var(--fb)', instagram: 'var(--ig)', tiktok: 'var(--tt)', youtube: 'var(--yt)' };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => n == null ? '—' : Number(n).toLocaleString('en-US');
+const chg = c => {
+  if (!c) return '';
+  const down = c.trim().startsWith('-');
+  return `<span class="chg num ${down ? 'down' : 'up'}">${esc(c)}</span>`;
+};
+const weeks = DATA.weeks, W = weeks[weeks.length - 1];
+
+function barBlock(title, key, unit) {
+  const rows = W.platforms.filter(p => p[key] != null);
+  const max = Math.max(...rows.map(p => p[key]), 1);
+  return `<div class="card"><h2>${esc(title)}</h2>` + rows.map(p => `
+    <div class="bar-row">
+      <span>${esc(p.name)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, (p[key] / max) * 100)}%;background:${COLORS[p.key]}"></div></div>
+      <span class="bar-val num">${fmt(p[key])}</span>
+    </div>`).join('') + `<div class="asof">${esc(unit)}</div></div>`;
+}
+
+const cards = W.platforms.map(p => `
+  <div class="card">
+    <div class="pname"><span class="dot" style="background:${COLORS[p.key]}"></span>${esc(p.name)}</div>
+    <div class="big num">${fmt(p.views)}</div>
+    <div class="lbl">مشاهدات ${chg(p.views_change)}</div>
+    <div class="row"><span>متابعين جداد</span><span><b class="num">${fmt(p.new_followers)}</b> ${chg(p.new_change)}</span></div>
+    <div class="row"><span>إجمالي المتابعين</span><b class="num">${fmt(p.followers_total)}</b></div>
+    <p class="note">${esc(p.note)}</p>
+    <div class="asof">${esc(p.as_of)}</div>
+  </div>`).join('');
+
+const topRows = `<div class="tablewrap"><table>
+  <thead><tr><th>المنصة</th><th>المحتوى</th><th>مشاهدات</th><th>تفاصيل</th></tr></thead><tbody>` +
+  W.top.map(t => `<tr><td><span class="pill">${esc(t.platform)}</span></td><td>${esc(t.title)}</td><td class="v num">${fmt(t.views)}</td><td class="detail">${esc(t.detail)}</td></tr>`).join('') +
+  `</tbody></table></div>`;
+
+const problems = `<div class="tablewrap"><table>
+  <thead><tr><th>المشكلة</th><th>التعديل</th></tr></thead><tbody>` +
+  W.problems.map(r => `<tr><td>${esc(r.problem)}</td><td class="fix">${esc(r.fix)}</td></tr>`).join('') +
+  `</tbody></table></div>`;
+
+const decisions = `<ul class="list">` + W.decisions.map(d => `<li><span class="box"></span><span>${esc(d)}</span></li>`).join('') + `</ul>`;
+
+const hist = `<div class="tablewrap"><table>
+  <thead><tr><th>الأسبوع</th>${W.platforms.map(p => `<th>${esc(p.name)} · مشاهدات</th><th>متابعين جداد</th>`).join('')}</tr></thead><tbody>` +
+  weeks.slice().reverse().map(w => `<tr><td class="v">${esc(w.id)}<div class="detail num">${esc(w.from)} → ${esc(w.to)}</div></td>` +
+    w.platforms.map(p => `<td class="num">${fmt(p.views)}</td><td class="num">${fmt(p.new_followers)}</td>`).join('') + `</tr>`).join('') +
+  `</tbody></table></div>` + (weeks.length < 2 ? `<p class="note">ده أول أسبوع في السجل، والمقارنة بين الأسابيع تبدأ من الخميس الجاي.</p>` : '');
+
+document.getElementById('app').innerHTML = `
+  <header>
+    <div class="sub">كريتور ستوديو · تحديث كل خميس</div>
+    <h1>لوحة أرقام الخميس <span class="num">${esc(W.id)}</span></h1>
+    <div class="sub">الفترة <span class="num">${esc(W.from)}</span> → <span class="num">${esc(W.to)}</span> · اتعملت يوم <span class="num">${esc(W.made)}</span></div>
+    <p class="summary">${esc(W.summary)}</p>
+  </header>
+  <section><h2>المنصات</h2><div class="cards">${cards}</div></section>
+  <section class="bars">
+    ${barBlock('المشاهدات آخر 7 أيام', 'views', 'يوتيوب فيه 5 أيام بس')}
+    ${barBlock('المتابعين الجداد آخر 7 أيام', 'new_followers', 'إنستجرام غير متاح أسبوعيًا')}
+  </section>
+  <section><h2>أعلى المحتوى</h2>${topRows}</section>
+  <section><h2>المشاكل والتعديلات</h2>${problems}</section>
+  <section><h2>قرارات تصوير الجمعة (مقترحة، محتاجة موافقتك)</h2>${decisions}</section>
+  <section><h2>السجل الأسبوعي</h2>${hist}</section>
+  <section><h2>ناقص الأسبوع ده</h2><div class="gaps">${W.gaps.map(g => `<span>• ${esc(g)}</span>`).join('')}</div></section>
+  <div class="foot">المصادر: TikTok Studio، Creator Dashboard في فيسبوك، Metricool (إنستجرام ويوتيوب)، YouTube Studio. الأرقام اتقرت من لوحات كل منصة يوم الخميس.</div>`;
+</script>

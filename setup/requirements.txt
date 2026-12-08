@@ -1,0 +1,10 @@
+# Python packages for the studio (Python 3.12 or 3.13). Install: python -m pip install -r setup/requirements.txt
+# Versions are the ones proven on the original machine (2026-10). torch comes in with whisperx as a CPU build;
+# on an NVIDIA GPU, setup/ONBOARDING.md swaps it for the CUDA build right after.
+numpy
+pillow
+opencv-python
+playwright==1.63.0
+pyrnnoise
+fonttools
+whisperx==3.8.6

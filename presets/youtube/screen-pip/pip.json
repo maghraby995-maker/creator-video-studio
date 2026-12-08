@@ -1,0 +1,53 @@
+{
+  "_comment": "The screen + face layer for long-form screen-work videos (workflows/pip.py). Numbers only; the look is in README.md and the how in pip.py's docstring. Boxes are [centre x, centre y, width, height, corner radius] on the 1920x1080 frame.",
+  "stage": {
+    "glow": "#132549",
+    "base": "#0B0F19",
+    "grid_px": 90,
+    "grid_alpha": 0.05
+  },
+  "window": {
+    "border": "#60A5FA",
+    "border_alpha": 0.55,
+    "border_px": 2,
+    "glow": "#3B82F6",
+    "glow_alpha": 0.35,
+    "glow_px": 36
+  },
+  "face": {
+    "border": "#3B82F6",
+    "border_px": 5,
+    "glow": "#3B82F6",
+    "glow_alpha": 0.5,
+    "voice_glow": 0.55,
+    "glow_px": 30,
+    "shadow_alpha": 0.55,
+    "float_px": 5,
+    "float_period_s": 7.0,
+    "head_frac": 0.30,
+    "face_y": 0.42,
+    "track_fps": 2,
+    "smooth_s": 2.0
+  },
+  "looks": {
+    "br":     {"window": [960, 540, 1792, 966, 26], "box": [1690, 850, 380, 380, 44]},
+    "bl":     {"window": [960, 540, 1792, 966, 26], "box": [230, 850, 380, 380, 44]},
+    "side":   {"window": [728, 540, 1376, 742, 24], "box": [1658, 540, 444, 600, 40]},
+    "side-l": {"window": [1192, 540, 1376, 742, 24], "box": [262, 540, 444, 600, 40]},
+    "circle-br": {"window": [960, 540, 1792, 966, 26], "box": [1710, 870, 340, 340, 170]},
+    "circle-bl": {"window": [960, 540, 1792, 966, 26], "box": [210, 870, 340, 340, 170]},
+    "circle-r":  {"window": [790, 540, 1480, 798, 24], "box": [1722, 560, 330, 330, 165]},
+    "circle-l":  {"window": [1130, 540, 1480, 798, 24], "box": [198, 560, 330, 330, 165]},
+    "face":      {"window": [960, 540, 1792, 966, 26], "box": [960, 540, 1920, 1080, 0]}
+  },
+  "cycle": ["br", "side", "circle-bl", "side-l", "br", "circle-br", "side", "bl", "side-l", "circle-br"],
+  "moves": ["slide", "morph", "pop", "flip"],
+  "change_every_s": 60,
+  "change_quiet_s": 20,
+  "change_snap_s": 8,
+  "transition_s": 0.8,
+  "open": {"dur_s": 1.1, "box_delay_s": 0.45, "box_pop_s": 0.55},
+  "focus_ease_s": 0.6,
+  "whip": {"frames": 8, "shutter": 0.5, "max_blur_px": 160},
+  "face_grade_lut": "assets/luts/House-Moody.cube"
+}

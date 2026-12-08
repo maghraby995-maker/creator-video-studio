@@ -1,0 +1,61 @@
+{
+  "_comment": "The camera layer for short-form (workflows/camera.py): relight, punch-ins, push-in drift, whips. Learned from youtube.com/watch?v=1ilMGCxJBQY (Kallaway, 2026-10-03) and redrawn in the house look. Numbers only; the how is in camera.py's docstring.",
+  "punch": {
+    "in": 1.15,
+    "out": 1.0,
+    "start": "in",
+    "toggle_on_cut": true,
+    "after_scene": "out",
+    "drift_per_s": 0.006
+  },
+  "whip": {
+    "frames": 8,
+    "shutter": 0.5,
+    "max_blur_px": 160
+  },
+  "relight": {
+    "face_model": "assets/models/face_detection_yunet_2023mar.onnx",
+    "track_fps": 4,
+    "smooth_s": 0.6,
+    "subject": {
+      "exposure_ev": 1.0,
+      "protect": [
+        0.3,
+        0.62
+      ],
+      "center_below_face": 0.55,
+      "rx_faces": 1.9,
+      "ry_faces": 2.6,
+      "warm": [
+        1.05,
+        1.0,
+        0.94
+      ]
+    },
+    "global": {
+      "shadow_gamma": 1.08,
+      "highlight_knee": 0.8,
+      "highlight_max": 0.95,
+      "saturation": 1.12,
+      "contrast": 1.12
+    },
+    "sky_nd": {
+      "strength": 0.3,
+      "to_face_top": 0.85,
+      "tint": [
+        0.8,
+        0.76,
+        0.93
+      ]
+    },
+    "vignette": 0.2
+  },
+  "screen": {
+    "decode_scale": 1.5,
+    "base_zoom": 1.06,
+    "drift_per_s": 0.004,
+    "focus_ease_s": 0.6,
+    "max_zoom": 1.7,
+    "stab_smooth_s": 0.6
+  }
+}
